@@ -11,9 +11,9 @@ QApp requires a dhis 2.22 server.
 
  3. Gradle modifications.
 
- 4. Git branch.
+ 4. Git branch. 
 
-[Gitflow.](Environment#Git-Flow)
+[Gitflow.](Environment#git-flow)
 
 ### [[Database]]
 
