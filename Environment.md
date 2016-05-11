@@ -113,9 +113,9 @@ And create a new branch from this branch to work in a new feature.
 
 * Gradle version problem: You can try to change the gradle wrapper to fix it.
 
-In android studio go to File>Settings>Build>Execution,Deployment, Build Toos>Gradle. And check "Use default gradle wrapper"
+In android studio go to File>Settings>Build>Execution,Deployment, Build Tools>Gradle. And check "Use default gradle wrapper"
 
-After that click on Build>Clean proyect.
+After that click on Build>Clean project.
 
 Android sdk version error:
 
@@ -132,7 +132,7 @@ After that click on Build>Clean project.
 
 Git hooks to track last commit
 
-We’ve added post-commit and post-checkout hooks to modify the file app/src/main/res/raw/lastcommit.txt on each 
+We've added post-commit and post-checkout hooks to modify the file app/src/main/res/raw/lastcommit.txt on each 
 commit/checkout to include the commit hash. That way we can track in the app the last commit that generated that apk.
 
 To do it, please follow the following steps:
@@ -156,7 +156,7 @@ If the file does not exist, add the following lines:
 	
 Run “git checkout” to update the last commit file
 
-The file app/src/main/res/raw/lastcommit.txt is not in the repository and it’s in the .gitignore file. If the code doesn’t find it, it assume “Unavailable”, otherwise it shows the commit that’s written there (built by the generate_last_commit.sh script on each execution of the hook)
+The file app/src/main/res/raw/lastcommit.txt is not in the repository and it’s in the .gitignore file. If the code doesn't find it, it assume “Unavailable”, otherwise it shows the commit that’s written there (built by the generate_last_commit.sh script on each execution of the hook)
 
 ## Guess what was the certificate used for a concrete apk
 
@@ -166,7 +166,7 @@ The file app/src/main/res/raw/lastcommit.txt is not in the repository and it’s
 
 ## Git-Flow
 
-Gitflow is a branching model for git and is used for projects where you might have multiple streams of work running concurrently. With gitflow We Have the following branches :
+Git-flow is a branching model for git and is used for projects where you might have multiple streams of work running concurrently. With git-flow We Have the following branches :
 
 master: Is the production branch.
 development: Is a stable branch in constant development , the new features are merged here .
