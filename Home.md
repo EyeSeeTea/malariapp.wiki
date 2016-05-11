@@ -9,9 +9,11 @@ QApp requires a dhis 2.22 server.
 
  2. [Git clone.](Environment#git-clone)
 
- 3. [Gradle modifications.](Environment#gradle-modifications)
+ 3. [Git submodules.](Environment#git-submodules)
 
- 4. [Git branch.](Environment#git-branch)
+ 4. [Gradle modifications.](Environment#gradle-modifications)
+
+ 5. [Git branch.](Environment#git-branch)
 
 [Gitflow.](Environment#git-flow)
 
