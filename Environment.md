@@ -168,14 +168,18 @@ External links:
 [Example of github hook to picture in english](
 https://poeditor.com/api/webhooks/github?api_token=c1bcb4e526967cb9a0a104d73fdbc706&id_project=50144&language=en&operation=import_terms_and_translations&overwrite_translations=1)
 
-## Debugging Android background services
+## Debug
+
+### Debugging Android background services
+
 Just add the following line before the line you want to place a debug stop
 
 android.os.Debug.waitForDebugger();
 
 And then relaunch the debugging
 
-# Android profiling using Debug class
+
+###  Android profiling using Debug class
 
 App must have these permissions
 
