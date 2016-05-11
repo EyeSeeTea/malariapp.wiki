@@ -13,7 +13,7 @@ QApp requires a dhis 2.22 server.
 
  4. Git branch.
 
-[Gitflow.](Environment#Gitflow)
+[Gitflow.](Environment#Git-Flow)
 
 ### [[Database]]
 
