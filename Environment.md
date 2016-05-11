@@ -1,13 +1,82 @@
 # Environment:
 This page describe how to configure the Environment and the gitflow.
 
-# Android studio and android sdk.
+# 1.Android studio and android sdk.
+Download and install following the installation steps: [Android Studio](http://developer.android.com/sdk/index.html)
 
-# Git clone.
+# 2.Git clone.
 
-# Gradle modifications.
+To download the malariapp and all the dependencies (sdk-fork) follow the next steps:
 
-# Git branch.
+You need a ssh-rsa key in your github user to download the malariapp and sdk repositories.
+
+Follow the next steps to create a SSH-RSA key and add it in github account link.
+
+It Is possible you need create, and add the generated ssh rsa key in your local file: ~/.ssh/config 
+and add:
+
+` Host github.com`
+
+`forwardAgent yes`
+
+You need clone the git repository in your local folder using SSH protocol with the follow commands:
+
+` git clone --recursive git@github.com:EyeSeeTea/malariapp.git`
+
+After that, you can open the project in your local folder with android studio.
+
+# 3.Git Submodules
+
+Copy the DBFlowORM folder into sdk folder.
+
+Move the sdk to 2.22 branch.
+
+You need enter in the malariapp/sdk folder in the terminal and execute:
+
+`git checkout 2.22`
+
+The application is using two modules:
+
+ DBFlow: We are using a forked version to allow two simultaneous databases
+
+ SDK: We are using the 2.22 forked branch to use a new features.
+
+
+# 4.Gradle modifications.
+
+Changes to the sdk
+
+In sdk/app/build.gradle
+
+Remove these lines:
+
+apt 'com.raizlabs.android:DBFlow-Compiler:2.2.1'
+
+compile 'com.raizlabs.android:DBFlow-Core:2.2.1'
+
+compile 'com.raizlabs.android:DBFlow:2.2.1'
+
+Add these lines:
+
+apt project(':DBFlowORM:DBFlow-Compiler')
+
+compile project(':DBFlowORM:DBFlow-Core')
+
+compile project(':DBFlowORM:DBFlow')
+
+
+For sdk 2.22 guava-collections must be changed to avoid dependency conflicts with our app. For that, in the end of the sdk 
+
+build.gradle file, you have to remove this line:
+
+compile 'com.google.guava:guava-collections:r03'
+
+and put in its place, this line:
+
+compile 'com.google.guava:guava:18.0'
+
+
+# 5.Git branch.
 
 # Git-Flow
 
