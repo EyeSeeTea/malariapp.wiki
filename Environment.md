@@ -50,19 +50,19 @@ In sdk/app/build.gradle
 
 Remove these lines:
 
-apt 'com.raizlabs.android:DBFlow-Compiler:2.2.1'
+`apt 'com.raizlabs.android:DBFlow-Compiler:2.2.1'`
 
-compile 'com.raizlabs.android:DBFlow-Core:2.2.1'
+`compile 'com.raizlabs.android:DBFlow-Core:2.2.1'`
 
-compile 'com.raizlabs.android:DBFlow:2.2.1'
+`compile 'com.raizlabs.android:DBFlow:2.2.1'`
 
 Add these lines:
 
-apt project(':DBFlowORM:DBFlow-Compiler')
+`apt project(':DBFlowORM:DBFlow-Compiler')`
 
-compile project(':DBFlowORM:DBFlow-Core')
+`compile project(':DBFlowORM:DBFlow-Core')`
 
-compile project(':DBFlowORM:DBFlow')
+`compile project(':DBFlowORM:DBFlow')`
 
 
 For sdk 2.22 guava-collections must be changed to avoid dependency conflicts with our app. For that, in the end of the sdk 
@@ -77,6 +77,14 @@ compile 'com.google.guava:guava:18.0'
 
 
 # 5.Git branch.
+
+Move the malariapp branch to development branch.
+
+`git checkout development`
+
+And create a new branch from this branch to work in a new feature.
+
+`git checkout -b new_feature`
 
 # Git-Flow
 
