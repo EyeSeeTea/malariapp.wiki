@@ -5,13 +5,13 @@ QApp requires a dhis 2.22 server.
 ### [[Environment]]
 
  How to setup step by step:
- 1. Android studio and android sdk.
+ 1. [Android studio and android sdk.](Environment#android-studio-and-android-sdk)
 
- 2. Git clone.
+ 2. [Git clone.](Environment#git-clone)
 
- 3. Gradle modifications.
+ 3. [Gradle modifications.](Environment#gradle-modifications)
 
- 4. Git branch. 
+ 4. [Git branch.](Environment#git-branch)
 
 [Gitflow.](Environment#git-flow)
 
