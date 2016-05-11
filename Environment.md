@@ -10,17 +10,17 @@
 
 [5.Git branch](Environment#5git-branch)
 
-[Some problems after configure the environment](Environment#some-problems)
+[How solve some problems after configure the environment](Environment#some-problems)
 
-[Track last commit](Environment#git-hooks-to-track-last-commit)
+[How track last commit](Environment#git-hooks-to-track-last-commit)
 
-[Guess was the certificate used for a concrete apk](Environment#guess-what-was-the-certificate-used-for-a-concrete-apk)
+[How guess was the certificate used for a concrete apk](Environment#guess-what-was-the-certificate-used-for-a-concrete-apk)
 
 [Git-Flow](Environment#git-flow)
 
 [POEditor](Environment#poeditor)
 
-[Debug](Environment#debug)
+[How debug](Environment#debug)
 
 ## How configure the environment:
 
