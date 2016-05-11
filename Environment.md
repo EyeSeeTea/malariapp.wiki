@@ -1,4 +1,3 @@
-# Environment:
 [How configure the environment](Environment#how-configure-the-environment)
 
 [1.Android studio and sdk](Environment#1android-studio-and-android-sdk)
