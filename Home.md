@@ -1,8 +1,10 @@
 Welcome to QApp wiki
 
+### Requirements:
+
 QApp requires a dhis 2.22 server.
 
-### [[Environment]]
+### [[Environment:]]
 [How configure the environment](Environment#how-configure-the-environment)
 
 [1.Android studio and sdk](Environment#1android-studio-and-android-sdk)
@@ -28,31 +30,31 @@ QApp requires a dhis 2.22 server.
 [How debug](Environment#debug)
 
 
-### [[Database]]
+### [[Database:]]
 
- Diagram.
+ [Diagram.](Database#diagram)
 
- Explanation.
+ [Explanation.](Database#explanation)
 
-### [[Application workflow]]
+### [[Application workflow:]]
 
- Activities.
+ [Activities.](Application-workflow#Activities)
 
- User workflow.
+ [User workflow.](Application-workflow#User-workflow)
 
- Background services.
+ [Background services.](Application-workflow#Background-services)
 
-### [[Application Settings]]
+### [[Application Settings:]]
 
- Json settings define the variant structure.
+ [Json settings define the variant structure.](Application-Settings#Json-settings)
 
-### [[Tests]]
+### [[Tests:]]
 
-  How run them.
+  [How run them.](Tests#How-run-them)
 
-  Test Structure.
+  [Test Structure.](Tests#Test-Structure)
 
-  Unit test.
+  [Unit test.](Tests#Unit-test)
 
-  Instrumented test.
+  [Instrumented test.](Tests#Instrumented-test)
   
