@@ -1,10 +1,11 @@
 # Environment:
-This page describe how to configure the Environment and the gitflow.
 
-# 1.Android studio and android sdk.
+## How configure the environment:
+
+###  1.Android studio and android sdk.
 Download and install following the installation steps: [Android Studio](http://developer.android.com/sdk/index.html)
 
-# 2.Git clone.
+### 2.Git clone.
 
 To download the malariapp and all the dependencies (sdk-fork) follow the next steps:
 
@@ -25,7 +26,7 @@ You need clone the git repository in your local folder using SSH protocol with t
 
 After that, you can open the project in your local folder with android studio.
 
-# 3.Git Submodules
+### 3.Git Submodules
 
 Copy the DBFlowORM folder into sdk folder.
 
@@ -42,7 +43,7 @@ The application is using two modules:
  SDK: We are using the 2.22 forked branch to use a new features.
 
 
-# 4.Gradle modifications.
+### 4.Gradle modifications.
 
 Changes to the sdk
 
@@ -76,7 +77,7 @@ and put in its place, this line:
 compile 'com.google.guava:guava:18.0'
 
 
-# 5.Git branch.
+### 5.Git branch.
 
 Move the malariapp branch to development branch.
 
@@ -86,7 +87,26 @@ And create a new branch from this branch to work in a new feature.
 
 `git checkout -b new_feature`
 
-# Git-Flow
+## Some problems:
+
+* Gradle version problem: You can try to change the gradle wrapper to fix it.
+
+In android studio go to File>Settings>Build>Execution,Deployment, Build Toos>Gradle. And check "Use default gradle wrapper"
+
+After that click on Build>Clean proyect.
+
+Android sdk version error:
+
+* If you have a error with "find target with has string 'android-22' or similar
+
+You only follow need the android studio steps to install the android platform(22 in this case).
+
+After that click on Build>Clean project.
+
+* If you have a problem finding build tools revision 22.0.1 or similar, follow the android studio steps to download it.
+After that click on Build>Clean project.
+
+## Git-Flow
 
 Gitflow is a branching model for git and is used for projects where you might have multiple streams of work running concurrently. With gitflow We Have the following branches :
 
@@ -95,4 +115,4 @@ development: Is a stable branch in constant development , the new features are m
 
 And extra branches for every new feature. The new features will be merged in the development branch.
 
-[For more information](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
+[For more information read this link](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
