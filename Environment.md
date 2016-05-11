@@ -16,5 +16,6 @@ Gitflow is a branching model for git and is used for projects where you might ha
 master: Is the production branch.
 development: Is a stable branch in constant development , the new features are merged here .
 
-And extra branches for every new feature. The new features will be merged in the development branch .
+And extra branches for every new feature. The new features will be merged in the development branch.
+
 [For more information](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
