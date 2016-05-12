@@ -50,7 +50,7 @@ QApp requires a dhis 2.22 server.
 
 ### [[Application Variants]]:
 
- [Json settings define the variant structure.](Application-Settings#Json-settings)
+ [Json settings define the variant structure.](Application-Variants#json-settings-define-the-variant-structure)
 
 ### [[Tests]]:
 
