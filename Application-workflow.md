@@ -14,7 +14,7 @@ Activities:
 
 | Activity | Description  |
 |---|---|
-| EyeSeeTeaApplication  | Is the first activity to be launched. Init the Fabric Crashlytics, the AppSettingsBuilder, the PreferenceState, the LocationMemory, the FlowManager, and create the DB indexes. After go to dashboardActivity or loginActivity. |
+| EyeSeeTeaApplication  | Is the first activity to be launched. Init the Fabric Crashlytics, the AppSettingsBuilder, the PreferenceState, the LocationMemory, the FlowManager, and create the DB indexes. After go to dashboardActivity or loginActivity. This class extends from Dhis2Application class |
 | BaseActivity  | Contains the application menu, logout, wipedata, preparelocationlistener... |
 | DashboardActivity |This class create the dashboard of the application from a settings.json..  Extends Baseactivity. |
 | LoginActivity  |If the user is logged-in the LoginAcitivity open a MainActivity intent. Else it waits for the user logging and open progressActivity... |
