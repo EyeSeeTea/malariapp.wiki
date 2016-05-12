@@ -64,7 +64,7 @@ QApp requires a dhis 2.22 server.
 
   [Test Structure.](Tests#Test-Structure)
 
-  [Unit test.](Tests#Unit-test)
+  [Unit test.](Tests#Unit-Test)
 
-  [Instrumented test.](Tests#Instrumented-test)
+  [Instrumented test.](Tests#Instrumented-Test)
   
