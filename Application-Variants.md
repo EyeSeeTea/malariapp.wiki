@@ -26,7 +26,7 @@ To create a product flavour, you need:
 
 [More information](http://developer.android.com/intl/es/tools/building/configuring-gradle.html)
 
-## [EDS ](Application-Settings#hnqis)
+## [EDS ](Application-Variants#eds-)
 
 ### All the EDS variant files:
 
@@ -99,7 +99,7 @@ The file malariapp/app/eds/res/values/dimen.xml contains eds dimens.
 The file malariapp/app/eds/res/values/donottranslate.xml contains eds appname and the default eds server string in login screen.
 
 
-## [HNQIS](Application-Settings#hnqis)
+## [HNQIS](Application-Variants#hnqis)
 
 ### All the HNQIS variant files:
 
@@ -127,7 +127,7 @@ HNQIS variant values files for all the languages:
 
 The file malariapp/app/eds/res/values/donottranslate.xml  contains HNQIS appname and the default HNQIS server string in login screen.
 
-## [Json settings define the variant structure.](Application-Settings#Json-settings)
+## [Json settings define the variant structure.](Application-Variants#json-settings-define-the-variant-structure)
 
 The path of the settings.json file are: /app/src/[variant]/res/raw/
 
