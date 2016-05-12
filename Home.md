@@ -48,7 +48,7 @@ QApp requires a dhis 2.22 server.
 
  [Background services.](Application-workflow#Background-services)
 
-### [[Application Settings]]:
+### [[Application Variants]]:
 
  [Json settings define the variant structure.](Application-Settings#Json-settings)
 
