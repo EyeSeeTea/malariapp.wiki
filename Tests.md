@@ -4,11 +4,11 @@
 
 [How run the Unit Test](Tests#how-run-the-unit-test-in-android-studio)
 
-[Test Structure](Tests#Test-Structure)
+[Test Structure](Tests#test-structure)
 
-[Unit Test](Tests#Unit-Test)
+[Unit Test](Tests#unit-test)
 
-[Instrumented Test](Tests#Instrumented-Test)
+[Instrumented Test](Tests#instrumented-test)
 
 
 ## [How run them](Tests#How-run-them)
@@ -41,7 +41,7 @@ Or only Click on Run if the test use Mockito to simulate the android context.
 
 Note: Some test like the Composite Scores test are using Mockito to simulate the android log.d or the android context.
 
-### [Test Structure](Tests#Test-Structure)
+### [Test Structure](Tests#test-structure)
 
 QApp are using the Espresso Framework for the Instrumentation test.
 
@@ -85,7 +85,7 @@ Espresso doesn't closes the app for each test, and we need exit from the app for
 
 For that reason, we only have only test method by each instrumental test.
 
-### [Unit Test](Tests#Unit-Test)
+### [Unit Test](Tests#unit-test)
 
 QApp Unit tests:
 
@@ -103,7 +103,7 @@ File: app/test/java/org.eyeseetea.malariacare/scores/TestCompositeScores.java
 
 [More information](http://developer.android.com/intl/es/training/testing/unit-testing/local-unit-tests.html)
 
-### [Instrumented Test](Tests#Instrumented-Test)
+### [Instrumented Test](Tests#instrumented-test)
 
 QApp instrumented tests:
 
