@@ -1,6 +1,27 @@
-QApp use a JSON file to load different settings.
+## [Variants explanation](Application-Variants#Variants-explanation)
+ The variants are different versions of the same application from a single project.
 
-# [Json settings define the variant structure.](Application-Settings#Json-settings)
+ QApp have two variants, eds and hnqis, and two build types for each one(debug and release).
+
+To create a product flavour, you need:
+
+1. define the product flavours in the build file.
+2. Create additional source directories for each flavour.
+3. Add the flavour-specific sources to your project.
+
+[More information](http://developer.android.com/intl/es/tools/building/configuring-gradle.html)
+
+That flavours are defined in the gradle build file, and each flavour contains the flavour directory and a "duplicate" file with the changes.
+
+## [Eds](Application-Settings#hnqis)
+
+The specificity of eds is:
+
+## [hnqis](Application-Settings#hnqis)
+
+The specificity of eds is:
+
+## [Json settings define the variant structure.](Application-Settings#Json-settings)
 
 The path of the settings.json file are: /app/src/[variant]/res/raw/
 
