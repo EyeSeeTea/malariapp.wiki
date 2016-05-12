@@ -1,6 +1,6 @@
 Application Settings:
 
-QApp use a JSON file to load differents settings.
+QApp use a JSON file to load different settings.
 
 # [Json settings define the variant structure.](Application-Settings#Json-settings)
 
@@ -57,17 +57,17 @@ In that json file we can define the application settings, for example.
 The Json contains a database json object with the parameters:
 oringinTYpe: set dhis for a pull from the server, or csv to populate from csv.
 uri: the server url.
-fullHierarchy: true to download all the organisation units levels, or false to donwolad only the organisation units with programs.
+fullHierarchy: true to download all the organisation units levels, or false to download only the organisation units with programs.
 
 In the dashboard object we can define the modules and the orientation of the application.
-orientation: To set the aplication horizonta or vertical.
+orientation: To set the application horizontal or vertical.
 layout: To set the main layout(vertical_main or horizontal_main at the moment).
 modules, in that example, Assess and Improve modules.
 
 The modules contains:
 title: It is the title.
 icon: It is the tab icon.
-backgroundColor: It is the tab background color.
+backgroundColor: It is the tab background colour.
 layout: It is the fragment container.
 controller: It is the module controller.
 
