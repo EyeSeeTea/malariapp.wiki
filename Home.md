@@ -32,9 +32,13 @@ QApp requires a dhis 2.22 server.
 
 ### [[Database]]:
 
- [Diagram.](Database#diagram)
+[Diagram](Database#Diagram)
 
- [Explanation.](Database#explanation)
+[Explanation](Database#Explanation)
+
+[Parent-Child operation](Database#parent-child-operation)
+
+[Match Operation](Database#match-operation)
 
 ### [[Application workflow]]:
 
