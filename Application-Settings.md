@@ -1,5 +1,3 @@
-Application Settings:
-
 QApp use a JSON file to load different settings.
 
 # [Json settings define the variant structure.](Application-Settings#Json-settings)
