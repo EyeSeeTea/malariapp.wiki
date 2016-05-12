@@ -1,3 +1,11 @@
+[Variants explanation](Application-Variants#variants-explanation)
+
+[EDS variant](Application-Variants#eds-)
+
+[HNQIS variant](Application-Variants#hnqis)
+
+[Json settings](Application-Variants#json-settings-define-the-variant-structure)
+
 ## [Variants explanation](Application-Variants#Variants-explanation)
  The variants are different versions of the same application from a single project.
 
