@@ -1,7 +1,7 @@
 ## [Variants explanation](Application-Variants#Variants-explanation)
  The variants are different versions of the same application from a single project.
 
- QApp have two variants, eds and hnqis, and two build types for each one(debug and release).
+ QApp have two variants, EDS and HNQIS, and two build types for each one(debug and release).
 
 
 That flavours are defined in the gradle build file, and each flavour contains the flavour directory and a "duplicate" file with the changes.
@@ -18,13 +18,106 @@ To create a product flavour, you need:
 
 [More information](http://developer.android.com/intl/es/tools/building/configuring-gradle.html)
 
-## [Eds](Application-Settings#hnqis)
+## [EDS ](Application-Settings#hnqis)
 
-The specificity of eds is:
+### All the EDS variant files:
 
-## [hnqis](Application-Settings#hnqis)
+Path: malariapp/app/eds/
 
-The specificity of eds is:
+### The EDS csv database: 
+
+Path: malariapp/app/eds/assets
+
+Files: Answer.csv, CompositeScores.csv, Headers.csv, Matches.csv, Options.csv, OrgUnitLevels.csv, OrgUnits.csv, Programs.csv, QuestionOptions.csv, QuestionRelations.csv, Questions.csv, TabGroups.csv, Tabs.csv.
+
+Path: malariapp/app/eds/res/drawable
+
+### EDS variant drawable
+Files: background_even.xml, background_even_wo_border.xml, background_footer.xml,background_header.xml, background_odd.xml, background_odd_wo_border.xml, background_parent.xml, background_textfield.xml, button_borders.xml, cell_borders.xml, radiobutton.xml
+
+Path: malariapp/app/eds/res/
+
+### EDS variant images:
+
+Folders: drawable-hdpi, drawable-mdpi, drawable-xhdpi, drawable-xxhdpi
+
+Files: ic_menu_add.png, qualityapp_logo.png.
+
+Folders: drawable-large, drawable-normal, drawable-small
+
+radio_off.png, radio_off_pressed-png, radio_on-png, radio_on_pressed.png.
+
+Path: malariapp/app/eds/res/layout
+
+### EDS variant layouts:
+
+Files: assessment_header.xml, assessment_record.xml, assessment__sent_header.xml, assessment_sent_record.xml, create_survey_fragment_custom_button.xml, create_survey_fragment_orgunit_options.xml, create_survey_fragment_program_options.xml, create_survey_fragment_tab_options.xml, create_survey_org_unit_item_customtext.xml, create_survey_org_unit_spinner.xml, headers.xml, label_style.xml, main_header.xml, main_spinner_item.xml, survey.xml.
+
+
+Path: malariapp/app/eds/res/
+
+### EDS raw files:
+
+The raw folder contains English files.
+
+The raw-fr folder contains the French files.
+
+The raw-pt folder contains the Portuguese files.
+
+The raw-es folder contains the Spanish files.
+
+All this folders contains: about us text(about.txt file), copyright (copyright.txt file), eula (eula.txt file), and licenses (licenses.txt file).
+
+And a unique settings.json file in malariapp/app/eds/res/raw/ to build the app.
+
+Path: malariapp/app/eds/res/
+
+### EDS variant strings:
+
+The values/strings.xml file contains English strings.
+
+The values-fr/strings.xml file contains the French strings.
+
+The values-pt/strings.xml file contains the Portuguese strings.
+
+The values-es/strings.xml file contains the Spanish strings.
+
+
+Eds variant values files for all the languages:
+The file malariapp/app/eds/res/values/colors.xml contains eds variant colors.
+
+The file malariapp/app/eds/res/values/dimen.xml contains eds dimens.
+
+The file malariapp/app/eds/res/values/donottranslate.xml contains eds appname and the default eds server string in login screen.
+
+
+## [HNQIS](Application-Settings#hnqis)
+
+### All the HNQIS variant files:
+
+Path: malariapp/app/hnqis /
+
+### The HNQIScsv database: 
+
+Path: malariapp/app/hnqis/assets
+
+Files: Answer.csv, CompositeScores.csv, Headers.csv, Matches.csv, Options.csv, OrgUnitLevels.csv, OrgUnits.csv, Programs.csv, QuestionOptions.csv, QuestionRelations.csv, Questions.csv, TabGroups.csv, Tabs.csv.
+
+### EDS variant strings:
+
+Path: malariapp/app/hnqis/res
+
+The values/strings.xml file contains English strings.
+
+The values-fr/strings.xml file contains the French strings.
+
+The values-pt/strings.xml file contains the Portuguese strings.
+
+The values-es/strings.xml file contains the Spanish strings.
+
+HNQIS variant values files for all the languages:
+
+The file malariapp/app/eds/res/values/donottranslate.xml  contains HNQIS appname and the default HNQIS server string in login screen.
 
 ## [Json settings define the variant structure.](Application-Settings#Json-settings)
 
