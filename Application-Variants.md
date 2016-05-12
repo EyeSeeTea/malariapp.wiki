@@ -3,6 +3,13 @@
 
  QApp have two variants, eds and hnqis, and two build types for each one(debug and release).
 
+
+That flavours are defined in the gradle build file, and each flavour contains the flavour directory and a "duplicate" file with the changes.
+
+To change the active variant in the android studio, you need:
+1 click on the left button "build variants"
+2 click in the app build variant option and select the option.
+
 To create a product flavour, you need:
 
 1. define the product flavours in the build file.
@@ -10,8 +17,6 @@ To create a product flavour, you need:
 3. Add the flavour-specific sources to your project.
 
 [More information](http://developer.android.com/intl/es/tools/building/configuring-gradle.html)
-
-That flavours are defined in the gradle build file, and each flavour contains the flavour directory and a "duplicate" file with the changes.
 
 ## [Eds](Application-Settings#hnqis)
 
