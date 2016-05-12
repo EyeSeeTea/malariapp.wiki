@@ -50,13 +50,13 @@ QApp requires a dhis 2.22 server.
 
 ### [[Application Variants]]:
 
- [Explanation](Application-Variants#variants-explanation)
+[Variants explanation](Application-Variants#variants-explanation)
 
- [eds](Application-Variants#eds)
+[EDS variant](Application-Variants#eds-)
 
- [hnqis](Application-Variants#hnqis)
+[HNQIS variant](Application-Variants#hnqis)
 
- [Json settings define the variant structure.](Application-Variants#json-settings-define-the-variant-structure)
+[Json settings](Application-Variants#json-settings-define-the-variant-structure)
 
 ### [[Tests]]:
 
