@@ -60,11 +60,15 @@ QApp requires a dhis 2.22 server.
 
 ### [[Tests]]:
 
-  [How run them.](Tests#How-run-them)
+[How run them](Tests#How-run-them)
 
-  [Test Structure.](Tests#Test-Structure)
+[How run the Instrumented](Tests#how-run-the-instrumented-test-in-android-studio)
 
-  [Unit test.](Tests#Unit-Test)
+[How run the Unit Test](Tests#how-run-the-unit-test-in-android-studio)
 
-  [Instrumented test.](Tests#Instrumented-Test)
+[Test Structure](Tests#test-structure)
+
+[Unit Test](Tests#unit-test)
+
+[Instrumented Test](Tests#instrumented-test)
   
