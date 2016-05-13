@@ -95,13 +95,17 @@ The res folder contains all the usual android assets, resources, drawables, layo
 ***
 
  [Activities.](Application-workflow#Activities)
+![Activities Workflow](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
 
+[image](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
 
 ***
 
-
  [User workflow.](Application-workflow#User-workflow)
 
+[[eds user workflow]]
+
+[[hnqis user workflow]]
 
 ***
 
