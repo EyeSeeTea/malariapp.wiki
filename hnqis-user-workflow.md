@@ -2,7 +2,7 @@
 
 [Pull](hnqis-user-workflow#pull)
 
-[Dashboard with Sent surveys](hnqis-user-workflow#dashboard-with-sent-surveys)
+[Planning tabs](hnqis-user-workflow#planning-tabs)
 
 [Create new Survey](hnqis-user-workflow#create-new-survey)
 
@@ -35,6 +35,37 @@ After login, the application will pull all the metadata.
 |![Pull completed](https://cloud.githubusercontent.com/assets/5302538/15236236/0595a952-18c3-11e6-9a4d-ea5100c563b0.png)|
 |---|
 |Pull completed|
+
+### [Planning tab](hnqis-user-workflow#planning-tab)
+
+|![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236238/05965a50-18c3-11e6-907c-abba3a385935.png)|
+|---|
+|The planning tab has four kind of planned surveys, future, nest 30 days, overdure, and never assessment. The user can use the filter program clicking on "all assessment" spinner. |
+
+|![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236235/058394d8-18c3-11e6-80cb-68fc222d3386.png)|
+|---|
+|The user can deploy options clicking in a header with surveys |
+
+If the user click on a (+) option, a new survey will be created, and the app will open that survey in assess tab.
+
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15236240/059876b4-18c3-11e6-925c-bcd920038cc9.png)|
+|---|
+|The planned survey is open |
+
+
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15236234/0567b3bc-18c3-11e6-8848-c407c821739c.png)|
+|---|
+| The user can fill the answers |
+
+If the user come back to the Planning tab:
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15236242/05ad3298-18c3-11e6-85d7-d3d8efdd547c.png)|
+|---|
+| The surveys in progress has a pencil icon. |
+
+
 
 ### [Settings](hnqis-user-workflow#settings)
 
