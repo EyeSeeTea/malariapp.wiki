@@ -6,6 +6,8 @@
 
 [Assess tab](hnqis-user-workflow#assess-tab)
 
+[Improve tab](hnqis-user-workflow#improve-tab)
+
 
 [Editing a survey](hnqis-user-workflow#editing-a-survey)
 
@@ -41,7 +43,7 @@ After login, the application will pull all the metadata.
 
 |![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236238/05965a50-18c3-11e6-907c-abba3a385935.png)|
 |---|
-|The planning tab has four kind of planned surveys, future, nest 30 days, overdure, and never assessment. The user can use the filter program clicking on "all assessment" spinner. |
+|The planning tab has four kind of planned surveys, future, nest 30 days, overdue, and never assessment. The user can use the filter program clicking on "all assessment" spinner. |
 
 |![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236235/058394d8-18c3-11e6-80cb-68fc222d3386.png)|
 |---|
@@ -68,7 +70,7 @@ If the user come back to the Planning tab:
 
 ### [Assess tab](hnqis-user-workflow#assess-tab)
 
-The assess tab contains the uncopmpleted and unsent surveys, and the user can edit delete or create new surveys.
+The assess tab contains the uncompleted and unsent surveys, and the user can edit delete or create new surveys.
 
 |![Survey](https://cloud.githubusercontent.com/assets/5302538/15236247/05b377b6-18c3-11e6-8271-fcfefb9315a6.png)|
 |---|
@@ -78,6 +80,35 @@ The assess tab contains the uncopmpleted and unsent surveys, and the user can ed
 |---|
 | The unsent surveys can be deleted, edited, or marked as completed(to send it)|
 
+
+### [Create survey](hnqis-user-workflow#create-survey)
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15237393/9762ed04-18cd-11e6-9283-d0cebc3fdfa9.png)|
+|---|
+| The user need select a valid combination of organisation unit and program. |
+
+### [Change survey tab](hnqis-user-workflow#change-survey-tab)
+
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15237392/9762d3f0-18cd-11e6-94a7-9beaa0eab22e.png)|
+|---|
+| The user can move to the next tab if does click in the right arrow. |
+
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15237391/973ea034-18cd-11e6-8d94-e9a1f6149110.png)|
+|---|
+| The user can move to other tab if does click in the right or left arrow. |
+
+
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15237394/976412ec-18cd-11e6-93fd-2b19ef1cdd41.png)|
+|---|
+| The user can move to other tab if does click in the tab header. |
+
+
+
+
+### [Improve tab](hnqis-user-workflow#improve-tab)
 
 
 ### [Settings](hnqis-user-workflow#settings)
