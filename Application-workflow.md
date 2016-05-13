@@ -1,6 +1,6 @@
  [Short summary of the QApp components](Application-workflow#Short-summary-of-the-QApp-components)
 
- [Activities.](Application-workflow#diagram)
+ [Activities Diagram.](Application-workflow#diagram)
 
  [User workflow.](Application-workflow#user-workflow)
 
