@@ -101,7 +101,7 @@ The res folder contains all the usual android assets, resources, drawables, layo
 
 ***
 
- [User workflow.](Application-workflow#User-workflow)
+### [User workflow.](Application-workflow#User-workflow)
 
 [[eds user workflow]]
 
@@ -110,4 +110,4 @@ The res folder contains all the usual android assets, resources, drawables, layo
 ***
 
 
- [Background services.](Application-workflow#Background-services)
+### [Background services.](Application-workflow#Background-services)
