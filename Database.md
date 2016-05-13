@@ -7,7 +7,7 @@
 
 [Match Operation](Database#match-operation)
 
-[Scores calculation](https://github.com/EyeSeeTea/malariapp/wiki/Database#score-calculation)
+[Scores calculation](Database#score-calculation)
 
 # Diagram  
 
