@@ -10,10 +10,7 @@
 
 [Improve tab](hnqis-user-workflow#improve-tab)
 
-
-[Editing a survey](hnqis-user-workflow#editing-a-survey)
-
-[Dashboard with unsent surveys](hnqis-user-workflow#dashboard-with-unsent-surveys)
+[Monitor tab](hnqis-user-workflow#monitor-tab)
 
 [Feedback](hnqis-user-workflow#feedback)
 
@@ -50,6 +47,11 @@ After login, the application will pull all the metadata.
 |![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236235/058394d8-18c3-11e6-80cb-68fc222d3386.png)|
 |---|
 |The user can deploy options clicking in a header with surveys |
+
+|![Planning tab](https://cloud.githubusercontent.com/assets/5302538/15236244/05b075de-18c3-11e6-88db-7a38768731ba.png)|
+|---|
+|The user can edit a survey date clicking on the survey date |
+
 
 If the user click on a (+) option, a new survey will be created, and the app will open that survey in assess tab.
 
@@ -111,6 +113,22 @@ The assess tab contains the uncompleted and unsent surveys, and the user can edi
 
 
 ### [Improve tab](hnqis-user-workflow#improve-tab)
+
+|![Improve](https://cloud.githubusercontent.com/assets/5302538/15236252/05ccafe2-18c3-11e6-9399-6404bb3363dc.png)|
+|---|
+| In the improve tab the user can look all the sent or completed(with a *) surveys. |
+
+
+|![Improve](https://cloud.githubusercontent.com/assets/5302538/15236253/05cd7328-18c3-11e6-869a-80436bd8ad23.png)|
+|---|
+| The user can filter the surveys by program or by organisation unit. |
+
+
+
+|![Improve](https://cloud.githubusercontent.com/assets/5302538/15236249/05c81ffe-18c3-11e6-8eb0-d6435f6e2b05.png)|
+|---|
+| If the user click on some survey, the feedback will be open. |
+
 
 
 
