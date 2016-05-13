@@ -1,4 +1,4 @@
- [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
+ [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
 
  [Activities Diagram.](Application-architecture-and-workflow#diagram)
 
@@ -8,7 +8,7 @@
 
 ***
 
-### [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
+### [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
 
 Activities:
 
