@@ -6,6 +6,8 @@
 
 [Assess tab](hnqis-user-workflow#assess-tab)
 
+[Create survey](hnqis-user-workflow#create-survey)
+
 [Improve tab](hnqis-user-workflow#improve-tab)
 
 
@@ -109,6 +111,19 @@ The assess tab contains the uncompleted and unsent surveys, and the user can edi
 
 
 ### [Improve tab](hnqis-user-workflow#improve-tab)
+
+
+
+### [Monitor tab](hnqis-user-workflow#monitor-tab)
+
+
+|![chart](https://cloud.githubusercontent.com/assets/5302538/15236237/05961ed2-18c3-11e6-9ee5-2679f58d2ef4.png)|
+|---|
+| The table with the global stats was showed If the user selects "All Asssements" |
+
+|![chart](https://cloud.githubusercontent.com/assets/5302538/15236243/05adc316-18c3-11e6-9f81-f969c8c192ef.png)|
+|---|
+| The user can view a detailed program stats |
 
 
 ### [Settings](hnqis-user-workflow#settings)
