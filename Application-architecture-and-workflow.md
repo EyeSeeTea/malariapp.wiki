@@ -8,7 +8,7 @@
 
 ***
 
- [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
+### [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
 
 Activities:
 
@@ -101,7 +101,7 @@ The res folder contains all the usual android assets, resources, drawables, layo
 
 ***
 
-### [User workflow](Application-architecture-and-workflow#User-workflow)
+### [User workflow]((Application-architecture-and-workflow#user-workflow))
 
 [[eds user workflow]]
 
