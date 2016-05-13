@@ -12,8 +12,6 @@
 
 [Monitor tab](hnqis-user-workflow#monitor-tab)
 
-[Feedback](hnqis-user-workflow#feedback)
-
 [Settings](hnqis-user-workflow#settings)
 
 ### [Login](hnqis-user-workflow#login)
