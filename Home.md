@@ -54,6 +54,8 @@ QApp requires a dhis 2.22 server.
 
 [Match Operation](Database#match-operation)
 
+[Scores calculation](Database#score-calculation)
+
 ***
 
 ## [[Application architecture and workflow]]:
