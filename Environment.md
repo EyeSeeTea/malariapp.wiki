@@ -101,7 +101,7 @@ compile 'com.google.guava:guava:18.0'
 
 ### 5.Git branch.
 
-Move the malariapp branch to development branch.
+Move from the master branch to development branch.
 
 `git checkout development`
 
