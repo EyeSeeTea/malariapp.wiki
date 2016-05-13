@@ -2,9 +2,10 @@
 
 [Pull](hnqis-user-workflow#pull)
 
-[Planning tabs](hnqis-user-workflow#planning-tabs)
+[Planning tabs](hnqis-user-workflow#planning-tab)
 
-[Create new Survey](hnqis-user-workflow#create-new-survey)
+[Assess tab](hnqis-user-workflow#assess-tab)
+
 
 [Editing a survey](hnqis-user-workflow#editing-a-survey)
 
@@ -64,6 +65,18 @@ If the user come back to the Planning tab:
 |![Survey](https://cloud.githubusercontent.com/assets/5302538/15236242/05ad3298-18c3-11e6-85d7-d3d8efdd547c.png)|
 |---|
 | The surveys in progress has a pencil icon. |
+
+### [Assess tab](hnqis-user-workflow#assess-tab)
+
+The assess tab contains the uncopmpleted and unsent surveys, and the user can edit delete or create new surveys.
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15236247/05b377b6-18c3-11e6-8271-fcfefb9315a6.png)|
+|---|
+| To create a new survey the user can click on (+) icon.|
+
+|![Survey](https://cloud.githubusercontent.com/assets/5302538/15236246/05b1dcf8-18c3-11e6-9481-0ae91d580a3b.png)|
+|---|
+| The unsent surveys can be deleted, edited, or marked as completed(to send it)|
 
 
 
