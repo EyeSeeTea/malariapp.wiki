@@ -56,7 +56,7 @@ QApp requires a dhis 2.22 server.
 
 ***
 
-## [[Application workflow]]:
+## [[Application architecture and workflow]]:
 
  [Short summary of the QApp components](Application-architecture-and-workflow#short-summary-of-the-qapp-components)
 
