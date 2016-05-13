@@ -104,6 +104,6 @@ Click on the settings option of the application menu we can change some preferen
 
 |![Settings](https://cloud.githubusercontent.com/assets/5302538/15236276/17bc84e8-18c3-11e6-91e3-4c99aefa5a64.png)|
 |---|
-| The user can view the feedback clicking in the sent surveys. |
+| The user can modify some preferences. |
 
 
