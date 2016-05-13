@@ -1,14 +1,14 @@
- [Short summary of the QApp components](Application-workflow#Short-summary-of-the-QApp-components)
+ [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
 
- [Activities Diagram.](Application-workflow#diagram)
+ [Activities Diagram.](Application-architecture-and-workflow#diagram)
 
- [User workflow.](Application-workflow#user-workflow)
+ [User workflow.](Application-architecture-and-workflow#user-workflow)
 
- [Background services.](Application-workflow#background-services)
+ [Background services.](Application-architecture-and-workflow#background-services)
 
 ***
 
- [Short summary of the QApp components](Application-workflow#Short-summary-of-the-QApp-components)
+ [Short summary of the QApp components](Application-architecture-and-workflow#Short-summary-of-the-QApp-components)
 
 Activities:
 
@@ -94,14 +94,14 @@ The res folder contains all the usual android assets, resources, drawables, layo
 
 ***
 
-### [Diagram](Application-workflow#diagram)
+### [Diagram](Application-architecture-and-workflow#diagram)
 ![Activities Workflow](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
 
 [image](https://cloud.githubusercontent.com/assets/5302538/15236285/211451d8-18c3-11e6-80a1-62fc06d7b379.png)
 
 ***
 
-### [User workflow](Application-workflow#User-workflow)
+### [User workflow](Application-architecture-and-workflow#User-workflow)
 
 [[eds user workflow]]
 
@@ -110,7 +110,7 @@ The res folder contains all the usual android assets, resources, drawables, layo
 ***
 
 
-### [Background services](Application-workflow#background-services)
+### [Background services](Application-architecture-and-workflow#background-services)
  
 * **Push Service**: A service that runs pushing process for pending surveys.
 
