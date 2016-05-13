@@ -12,6 +12,8 @@
 
 [Feedback](eds-user-workflow#feedback)
 
+[Settings](eds-user-workflow#settings)
+
 ### [Login](eds-user-workflow#login)
 
 |![Login](https://cloud.githubusercontent.com/assets/5302538/15236254/05dcc2ba-18c3-11e6-9c86-928e56f0d5a3.png)|
@@ -94,4 +96,14 @@ If the user can view a survey feedback click in a survey from the sent list.
 |![Feedback](https://cloud.githubusercontent.com/assets/5302538/15236277/17bf3030-18c3-11e6-97e7-027bf40b8e42.png)|
 |---|
 | The user can view the feedback clicking in the sent surveys. |
+
+
+### [Settings](eds-user-workflow#settings)
+
+Click on the settings option of the application menu we can change some preferences:
+
+|![Settings](https://cloud.githubusercontent.com/assets/5302538/15236276/17bc84e8-18c3-11e6-91e3-4c99aefa5a64.png)|
+|---|
+| The user can view the feedback clicking in the sent surveys. |
+
 
