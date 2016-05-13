@@ -67,7 +67,7 @@ Layout:
 | score  |  Contains ScoreRegister class and some utils to calculate the scores. |
 | utils  |  Contains layout utils. |
 
-Recivers:
+Receivers:
 
 | Java Class| Description |
 |---|---|
