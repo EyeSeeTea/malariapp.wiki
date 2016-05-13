@@ -1,4 +1,18 @@
-### [Login]
+[Login](eds-user-workflow#login)
+
+[Pull](eds-user-workflow#pull)
+
+[Dashboard with Sent surveys](eds-user-workflow#dashboard-with-sent-surveys)
+
+[Create new Survey](eds-user-workflow#create-new-survey)
+
+[Editing a survey](eds-user-workflow#editing-a-survey)
+
+[Dashboard with unsent surveys](eds-user-workflow#dashboard-with-unsent-surveys)
+
+[Feedback](eds-user-workflow#feedback)
+
+### [Login](eds-user-workflow#login)
 
 |![Login](https://cloud.githubusercontent.com/assets/5302538/15236254/05dcc2ba-18c3-11e6-9c86-928e56f0d5a3.png)|
 |---|
@@ -10,7 +24,7 @@ After login, the application will pull all the metadata.
 |---|
 | The user needs accept the EULA to continue |
 
-### [Pull]
+### [Pull](eds-user-workflow#pull)
 
 |![Pull](https://cloud.githubusercontent.com/assets/5302538/15236245/05b16c3c-18c3-11e6-86e6-8853d81e6070.png)|
 |---|
@@ -20,14 +34,14 @@ After login, the application will pull all the metadata.
 |---|
 |Pull completed|
 
-### [Dashboard with Sent surveys]
+### [Dashboard with Sent surveys](eds-user-workflow#create-new-survey)
 
 |![Sent Surveys](https://cloud.githubusercontent.com/assets/5302538/15236267/177f04b0-18c3-11e6-862d-4dd580c364d8.png)|
 |---|
 |When the pull was finish and all is right, we can look the dashboard with a sent surveys and create surveys button.|
 
 
-### [Create new Survey]
+### [Create new Survey](eds-user-workflow#dashboard-with-sent-surveys)
 
 
 |![Create Surveys](https://cloud.githubusercontent.com/assets/5302538/15236278/17c12700-18c3-11e6-999f-1deb57d969e2.png)|
@@ -45,7 +59,7 @@ After login, the application will pull all the metadata.
 |---|
 |The user have a combination of organisation unit and program, and we can create a new survey pressing start assessment|
 
-### [Editing a survey]
+### [Editing a survey](eds-user-workflow#create-new-survey)
 
 
 |![Editing Surveys](https://cloud.githubusercontent.com/assets/5302538/15236273/17a878ae-18c3-11e6-9df9-e4ddca56d6e1.png)|
@@ -60,7 +74,7 @@ After login, the application will pull all the metadata.
 
 When the user exit from the survey, the survey values are saved.
 
-### [Dashboard with unsent surveys]
+### [Dashboard with unsent surveys](eds-user-workflow#dashboard-with-unsent-surveys)
 
 |![Dashboard](https://cloud.githubusercontent.com/assets/5302538/15236274/17aeb066-18c3-11e6-986d-ea4bbbfd83f3.png)|
 |---|
@@ -73,7 +87,7 @@ We can edit, delete or send a survey clicking it.
 |---|
 | The created survey is in the unsent survey list|
 
-### [Feedback]:
+### [Feedback](eds-user-workflow#feedback)
 
 If the user can view a survey feedback click in a survey from the sent list.
 
