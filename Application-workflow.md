@@ -110,7 +110,7 @@ The res folder contains all the usual android assets, resources, drawables, layo
 ***
 
 
-### [Background services](Application-workflow#Background-services)
+### [Background services](Application-workflow#background-services)
  
 * **Push Service**: A service that runs pushing process for pending surveys.
 
