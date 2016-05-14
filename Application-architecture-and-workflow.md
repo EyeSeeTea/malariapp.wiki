@@ -118,7 +118,6 @@ The res folder contains all the usual android assets, resources, drawables, layo
 
 The service name is a concatenation of the constants SERVICE_METHOD + PENDING_SURVEYS_ACTION.
 
-That service call the pushAllPendingSurveys method.
 
 * **SurveyService**: A service that looks for current Surveys to show on each tab in async manner.
 
@@ -130,7 +129,9 @@ The service saves all the data in session and when is finished it, the service w
 
 All the components who are listening for that service receive that broadcast message and can work with the data stored in session..
 
-The service name could be a concatenation of the constants SERVICE_METHOD  + :
+The service name could be a concatenation of the constants SERVICE_METHOD  + and service action
+
+Service actions:
 
 **PLANNED_SURVEYS_ACTION**:
 
@@ -159,7 +160,7 @@ This service is used by dashboardsentFragment.
 
 **RELOAD_DASHBOARD_ACTION**: 
 
-This service stores in session a list with all the lists used for each of the fragments. 
+This service stores in session  all the lists used for each of the fragments. 
 
 This service is used by allt the fragments.
 
@@ -178,7 +179,7 @@ Action that calculates the 'feedback' items corresponding to the current survey 
 **ALL_MONITOR_DATA_ACTION**:
 
  This service stores in session all the necessary lists to use the monitor fragment.
-It store in session a monitorMap that contains a sent survey list with PREPARE_SURVEYS key, and a program list with PREPARE_SURVEYS key. The monitorMap is stored in session with "ALL_MONITOR_DATA_ACTION" key.
+ This service stores in session a  monitorMap that contains a sent survey list with PREPARE_SURVEYS key, and a program list with PREPARE_SURVEYS key. The monitorMap is stored in session with "ALL_MONITOR_DATA_ACTION" key.
 
  This service is used by MonitorFragment.
 
@@ -190,7 +191,8 @@ This service is used to populate the filter spinner by dashboardSentFragment.
 
 **ALL_CREATE_SURVEY_DATA_ACTION**:
 
- This service stores in session a HashMap called orgCreateSurveyData that contains three lists. One list contains all the organisation units (Key: PREPARE_ORG_UNIT), other list contains all the organisation unit levels (Key: PREPARE_ORG_UNIT_LEVEL), and other list contains all the programs (Key: PREPARE_PROGRAMS).
+ This service stores in session a HashMap called orgCreateSurveyData that contains three lists. 
+One list contains all the organisation units (Key: PREPARE_ORG_UNIT), other list contains all the organisation unit levels (Key: PREPARE_ORG_UNIT_LEVEL), and other list contains all the programs (Key: PREPARE_PROGRAMS).
 
  This service is used by CreateSurveyFragment.
 
