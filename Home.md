@@ -4,6 +4,9 @@ Welcome to QApp wiki
 
 QApp requires a dhis 2.22 server.
 
+QApp is using the following dataelement attributes: "DETabName", "DEType", "DETabGroup", "DEQuesType", "DEHeader", "Order", "DEDenominator", "DECompositiveScore", "DENumerator", "DEHideType", "DEHideGroup", "DERow", "DEColumn", "DEMatchType", "DEMatchGroup", "OF"
+
+
 ***
 
 ## Sections:
