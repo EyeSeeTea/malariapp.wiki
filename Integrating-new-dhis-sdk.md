@@ -97,3 +97,185 @@ and add:
     compile project(":core-rules")
 
     compile project(":ui-bindings")
+
+## ToDO
+
+## Database.
+
+The sdk is using the last dbflow version(3.0.1).
+
+New sdk scheme 
+
+List of entities:
+
+<details>
+UserFlow
+UserAccountFlow
+UnitToDataSetRelationShipFlow
+TrackedEntityInstanceFlow
+TrackedEntityFlow
+TrackedEntityDataValueFlow
+TrackedEntityAttributeValueFlow
+TrackedEntityAttributeFlow
+StateFlow
+RelationshipTypeFlow
+RelationshipFlow
+ProgramTrackedEntityAttributeFlow
+ProgramStageSectionFlow
+ProgramStageFlow
+ProgramStageDataElementFlow
+ProgramRuleVariableFlow
+ProgramRuleFlow
+ProgramRuleActionFlow
+ProgramIndicatorToProgramStageSectionRelationFlow
+ProgramIndicatorFlow
+ProgramFlow
+OrganisationUnitToProgramRelationFlow
+OrganisationUnitFlow
+OptionSetFlow
+OptionFlow
+ModelLinkFlow
+InterpretationFlow
+InterpretationElementFlow
+InterpretationCommentFlow
+ImportSummaryFlow
+ImportCountFlow
+FailedItemFlow
+EventFlow
+EnrollmentFlow
+DataSetFlow
+DataElementFlow
+DashboardFlow
+DashboardItemFlow
+DashboardElementFlow
+DashboardContentFlow
+ConstantFlow
+ConflictFlow
+CategoryOptionFlow
+CategoryOptionComboFlow
+CategoryFlow
+CategoryComboFlow
+</details>
+
+Sql query:
+
+<details>
+BEGIN TRANSACTION;
+CREATE TABLE android_metadata (locale TEXT);
+CREATE TABLE `UserFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT);
+CREATE TABLE `UserAccountFlow`(`id` INTEGER,`uId` TEXT,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`action` null,`firstName` TEXT,`surname` TEXT,`gender` TEXT,`birthday` TEXT,`introduction` TEXT,`education` TEXT,`employer` TEXT,`interests` TEXT,`jobTitle` TEXT,`languages` TEXT,`email` TEXT,`phoneNumber` TEXT, PRIMARY KEY(`id`));
+CREATE TABLE `UnitToDataSetRelationShipFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`organisationUnit` TEXT,`dataSet` TEXT, UNIQUE(`organisationUnit`,`dataSet`) ON CONFLICT FAIL, FOREIGN KEY(`organisationUnit`) REFERENCES `OrganisationUnitFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`dataSet`) REFERENCES `DataSetFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `TrackedEntityInstanceFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`trackedEntityInstanceUid` TEXT,`trackedEntity` TEXT,`orgUnit` TEXT,`created` TEXT,`lastUpdated` TEXT);
+CREATE TABLE `TrackedEntityFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT);
+CREATE TABLE `TrackedEntityDataValueFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`event` TEXT,`dataElement` TEXT,`storedBy` TEXT,`value` TEXT, UNIQUE(`event`,`dataElement`) ON CONFLICT FAIL, FOREIGN KEY(`event`) REFERENCES `EventFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `TrackedEntityAttributeValueFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`trackedEntityAttributeUId` TEXT,`trackedEntityInstance` TEXT,`value` TEXT, UNIQUE(`trackedEntityInstance`) ON CONFLICT FAIL, FOREIGN KEY(`trackedEntityInstance`) REFERENCES `TrackedEntityInstanceFlow`(`trackedEntityInstanceUid`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `TrackedEntityAttributeFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`optionSet` TEXT,`isUnique` INTEGER,`programScope` INTEGER,`orgunitScope` INTEGER,`displayInListNoProgram` INTEGER,`displayOnVisitSchedule` INTEGER,`externalAccess` INTEGER,`valueType` null,`confidential` INTEGER,`inherit` INTEGER,`sortOrderVisitSchedule` INTEGER,`dimension` TEXT,`sortOrderInListNoProgram` INTEGER, FOREIGN KEY(`optionSet`) REFERENCES `OptionSetFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `StateFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`itemId` INTEGER,`itemType` TEXT,`action` null, UNIQUE(`itemId`,`itemType`) ON CONFLICT REPLACE);
+CREATE TABLE `RelationshipTypeFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`aIsToB` TEXT,`bIsToA` TEXT);
+CREATE TABLE `RelationshipFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`relationship` TEXT UNIQUE ON CONFLICT FAIL,`trackedEntityInstanceA` TEXT,`trackedEntityInstanceB` TEXT,`displayName` TEXT, UNIQUE(`relationship`,`trackedEntityInstanceA`,`trackedEntityInstanceB`) ON CONFLICT FAIL, FOREIGN KEY(`trackedEntityInstanceA`) REFERENCES `TrackedEntityInstanceFlow`(`trackedEntityInstanceUid`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`trackedEntityInstanceB`) REFERENCES `TrackedEntityInstanceFlow`(`trackedEntityInstanceUid`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramTrackedEntityAttributeFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`trackedEntityAttribute` TEXT,`program` TEXT,`sortOrder` INTEGER,`allowFutureDate` INTEGER,`displayInList` INTEGER,`mandatory` INTEGER, FOREIGN KEY(`trackedEntityAttribute`) REFERENCES `TrackedEntityAttributeFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramStageSectionFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`sortOrder` INTEGER,`externalAccess` INTEGER,`programStage` TEXT, FOREIGN KEY(`programStage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramStageFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`program` TEXT,`dataEntryType` TEXT,`blockEntryForm` INTEGER,`reportDateDescription` TEXT,`executionDateLabel` TEXT,`displayGenerateEventBox` INTEGER,`description` TEXT,`externalAccess` INTEGER,`openAfterEnrollment` INTEGER,`captureCoordinates` INTEGER,`defaultTemplateMessage` TEXT,`remindCompleted` INTEGER,`validCompleteOnly` INTEGER,`sortOrder` INTEGER,`generatedByEnrollmentDate` INTEGER,`preGenerateUID` INTEGER,`autoGenerateEvent` INTEGER,`allowGenerateNextVisit` INTEGER,`repeatable` INTEGER,`minDaysFromStart` INTEGER, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramStageDataElementFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`programStage` TEXT,`programStageSection` TEXT,`dataElement` TEXT,`allowFutureDate` INTEGER,`sortOrder` INTEGER,`displayInReports` INTEGER,`allowProvidedElsewhere` INTEGER,`compulsory` INTEGER, FOREIGN KEY(`programStage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`programStageSection`) REFERENCES `ProgramStageSectionFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`dataElement`) REFERENCES `DataElementFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramRuleVariableFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`sourceType` null,`program` TEXT,`programStage` TEXT,`dataElement` TEXT,`trackedEntityAttribute` TEXT, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`programStage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`dataElement`) REFERENCES `DataElementFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`trackedEntityAttribute`) REFERENCES `TrackedEntityAttributeFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `ProgramRuleFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`programStage` TEXT,`program` TEXT,`condition` TEXT,`description` TEXT,`priority` INTEGER,`externalAction` INTEGER, FOREIGN KEY(`programStage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `ProgramRuleActionFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`programRuleActionType` null,`programRule` TEXT,`programStage` TEXT,`programStageSection` TEXT,`programIndicator` TEXT,`trackedEntityAttribute` TEXT,`dataElement` TEXT,`content` TEXT,`location` TEXT,`data` TEXT, FOREIGN KEY(`programRule`) REFERENCES `ProgramRuleFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`programStage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`programStageSection`) REFERENCES `ProgramStageSectionFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`programIndicator`) REFERENCES `ProgramIndicatorFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`trackedEntityAttribute`) REFERENCES `TrackedEntityAttributeFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY(`dataElement`) REFERENCES `DataElementFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `ProgramIndicatorToProgramStageSectionRelationFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`programIndicator` TEXT,`programStageSection` TEXT, FOREIGN KEY(`programIndicator`) REFERENCES `ProgramIndicatorFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`programStageSection`) REFERENCES `ProgramStageSectionFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ProgramIndicatorFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`program` TEXT,`programstage` TEXT,`programstagesection` TEXT,`code` TEXT,`expression` TEXT,`displayDescription` TEXT,`rootDate` TEXT,`externalAccess` INTEGER,`valueType` null,`displayShortName` TEXT, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`programstage`) REFERENCES `ProgramStageFlow`(`uId`) ON UPDATE NO ACTION ON DELETE SET NULL, FOREIGN KEY(`programstagesection`) REFERENCES `ProgramStageSectionFlow`(`uId`) ON UPDATE NO ACTION ON DELETE SET NULL);
+CREATE TABLE `ProgramFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`trackedEntity` TEXT,`programType` null,`version` INTEGER,`enrollmentDateLabel` TEXT,`description` TEXT,`onlyEnrollOnce` INTEGER,`externalAccess` INTEGER,`displayIncidentDate` INTEGER,`incidentDateLabel` TEXT,`registration` INTEGER,`selectEnrollmentDatesInFuture` INTEGER,`dataEntryMethod` INTEGER,`singleEvent` INTEGER,`ignoreOverdueEvents` INTEGER,`relationshipFromA` INTEGER,`selectIncidentDatesInFuture` INTEGER,`isAssignedToUser` INTEGER, FOREIGN KEY(`trackedEntity`) REFERENCES `TrackedEntityFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `OrganisationUnitToProgramRelationFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`organisationUnit` TEXT,`program` TEXT, UNIQUE(`organisationUnit`,`program`) ON CONFLICT REPLACE, FOREIGN KEY(`organisationUnit`) REFERENCES `OrganisationUnitFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`program`) REFERENCES `ProgramFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `OrganisationUnitFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`level` INTEGER,`parent` TEXT,`isAssignedToUser` INTEGER, FOREIGN KEY(`parent`) REFERENCES `OrganisationUnitFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `OptionSetFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`version` INTEGER);
+CREATE TABLE `OptionFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`sortOrder` INTEGER,`optionSet` TEXT,`code` TEXT, FOREIGN KEY(`optionSet`) REFERENCES `OptionSetFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ModelLinkFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`modelKeyOne` TEXT,`modelKeyTwo` TEXT,`linkMimeType` TEXT);
+CREATE TABLE `InterpretationFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`text` TEXT,`type` TEXT,`action` null NOT NULL,`user` TEXT, FOREIGN KEY(`user`) REFERENCES `UserFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `InterpretationElementFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`type` TEXT NOT NULL,`interpretation` TEXT, FOREIGN KEY(`interpretation`) REFERENCES `InterpretationFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `InterpretationCommentFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`text` TEXT,`user` TEXT,`interpretation` TEXT, FOREIGN KEY(`user`) REFERENCES `UserFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`interpretation`) REFERENCES `InterpretationFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `ImportSummaryFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`status` null,`description` TEXT,`importCount` INTEGER,`reference` TEXT,`href` TEXT, FOREIGN KEY(`importCount`) REFERENCES `ImportCountFlow`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `ImportCountFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`imported` INTEGER,`updated` INTEGER,`ignored` 
+INTEGER,`deleted` INTEGER);
+CREATE TABLE `FailedItemFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`importSummary` INTEGER,`itemId` INTEGER UNIQUE ON CONFLICT FAIL,`itemType` null UNIQUE ON CONFLICT FAIL,`httpStatusCode` INTEGER,`errorMessage` TEXT, FOREIGN KEY(`importSummary`) REFERENCES `ImportSummaryFlow`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `EventFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`status` null,`latitude` REAL,`longitude` REAL,`program` TEXT,`programStage` TEXT,`orgUnit` TEXT,`eventDate` TEXT,`dueDate` TEXT);
+CREATE TABLE `EnrollmentFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`enrollmentUid` TEXT UNIQUE ON CONFLICT FAIL,`orgUnit` TEXT,`tei` TEXT,`program` TEXT,`dateOfEnrollment` TEXT,`dateOfIncident` TEXT,`followup` INTEGER,`status` TEXT,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT, FOREIGN KEY(`tei`) REFERENCES `TrackedEntityInstanceFlow`(`trackedEntityInstanceUid`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `DataSetFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`version` INTEGER,`expiryDays` INTEGER,`allowFuturePeriods` INTEGER,`periodType` TEXT,`categoryComboKey` TEXT, FOREIGN KEY(`categoryComboKey`) REFERENCES `CategoryComboFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `DataElementFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`valueType` null,`zeroIsSignificant` INTEGER,`aggregationOperator` TEXT,`formName` TEXT,`numberType` TEXT,`domainType` TEXT,`dimension` TEXT,`displayFormName` TEXT,`optionset` TEXT, FOREIGN KEY(`optionset`) REFERENCES `OptionSetFlow`(`uId`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `DashboardItemFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`type` TEXT,`shape` TEXT,`dashboard` TEXT, FOREIGN KEY(`dashboard`) REFERENCES `DashboardFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `DashboardFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT);
+CREATE TABLE `DashboardElementFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`dashboardItem` TEXT, FOREIGN KEY(`dashboardItem`) REFERENCES `DashboardItemFlow`(`uId`) ON UPDATE NO ACTION ON DELETE CASCADE);
+CREATE TABLE `DashboardContentFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`type` TEXT NOT NULL);
+CREATE TABLE `ConstantFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`value` REAL);
+CREATE TABLE `ConflictFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`importSummary` INTEGER,`object` TEXT,`value` TEXT, FOREIGN KEY(`importSummary`) REFERENCES `ImportSummaryFlow`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION);
+CREATE TABLE `CategoryOptionFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT);
+CREATE TABLE `CategoryOptionComboFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT);
+CREATE TABLE `CategoryFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`dataDimension` TEXT,`dataDimensionType` TEXT,`dimension` TEXT);
+CREATE TABLE `CategoryComboFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TEXT UNIQUE ON CONFLICT REPLACE,`name` TEXT,`displayName` TEXT,`created` TEXT,`lastUpdated` TEXT,`access` TEXT,`dimensionType` TEXT,`skipTotal` INTEGER);
+COMMIT;
+</details>
+
+The FlowManager is initialized in:  
+
+core-android/src/main/java/org/hisp/dhis/client/sdk/android/api/persistence/PersistenceModuleImpl
+
+- Fix queries
+
+The com.raizlabs.android.dbflow.sql.language.ColumnAlias not exist and is used in so many queries.
+
+- Use only one DBFLOW library to two databases:
+
+https://github.com/Raizlabs/DBFlow/issues/266
+https://github.com/Raizlabs/DBFlow/blob/master/usage2/MultipleModules.md
+
+
+The dhis models are in: 
+
+org.hisp.dhis.client.sdk.models.*
+
+But the database POJOS are in : 
+
+org.hisp.dhis.client.sdk.android.api.persistence.*
+
+Example:
+
+Event Object is in org.hisp.dhis.client.sdk.models.event.Event;
+
+DB EventFlow object is in org.hisp.dhis.client.sdk.android.api.persistence.flow;
+
+- Create and pull the follow entities:
+
+Attribute
+
+DataelementAttributeValue
+
+OptionAttributeValue
+
+OrganisationUnitAttribute
+
+OrganisationUnitDataSet
+
+OrganisationUnitGroup
+
+OrganisationUnitLevel
+
+ProgramAttributeValue
+
+
+DataValue is now called TrackedEntityDataValue
+
+Note: The sdk is using a new table called ModelLinkFlow to create relations between entities. And they use it to pull the relations between organisationUnits and Programs.
+
+
+- Re-Create missing queries:
+getMinimizedEvents 
+getEventsFromDate 
+getEventsBetweenDate
+getOrganisationUnitLevels()
+
+Create Events queries in:
+Create queries in EventApiClientImpl/EventApiClient(Interface)
+Create or modify pull in EventControllerImpl.
+
+Note: The dhis2Api class is only used by the sdk with the method "getDashboards".
+
+
+
+
