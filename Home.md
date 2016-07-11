@@ -99,3 +99,6 @@ QApp is using the following dataelement attributes: "DETabName", "DEType", "DETa
 
 [Instrumented Test](Tests#instrumented-test)
   
+## In development:
+
+[[Integrating new dhis sdk]]
