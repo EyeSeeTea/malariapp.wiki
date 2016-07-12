@@ -192,6 +192,8 @@ We need add:
 
 To use dagger like in the sdk. It's necesary by the userComponent().
 
+------------
+
 ## ToDo
 
 Fix queries
@@ -212,6 +214,9 @@ Its needed convert from DB to sdk model to our DB.
 Its needed change the push methods to use the new push. 
 
 Its needed change the convertToSdkVisitor in some steps.
+
+------------
+
 
 ## Database.
 
@@ -325,11 +330,15 @@ CREATE TABLE `CategoryComboFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TE
 COMMIT;
 </details>
 
+------------
+
 - Fix queries
 
 The com.raizlabs.android.dbflow.sql.language.ColumnAlias not exist and is used in so many queries.
 
-And its need modify all the sdk imports and models in our queries. 
+And its needed modify all the sdk imports and models in our queries. 
+
+------------
 
 - Use one dbflow instance to work with sdk database and our database:
 
@@ -344,19 +353,23 @@ https://github.com/Raizlabs/DBFlow/issues/266
 https://github.com/Raizlabs/DBFlow/blob/master/usage2/MultipleModules.md
 
 
+------------
+Difference between dbflow models and sdk models:
+
 The dhis models are in: 
 
 org.hisp.dhis.client.sdk.models.*
 
-But the database POJOS are in : 
+and the database POJOS are in : 
 
 org.hisp.dhis.client.sdk.android.api.persistence.*
 
 Example:
+[Event controllers](https://github.com/dhis2/dhis2-android-sdk/tree/master/core-android/src/main/java/org/hisp/dhis/client/sdk/android)
 
-Event Object is in org.hisp.dhis.client.sdk.models.event.Event;
+[SDK Event](https://github.com/dhis2/dhis2-android-sdk/tree/master/models/src/main/java/org/hisp/dhis/client/sdk/models/event)
 
-DB EventFlow object is in org.hisp.dhis.client.sdk.android.api.persistence.flow;
+[DB models](https://github.com/dhis2/dhis2-android-sdk/tree/master/core-android/src/main/java/org/hisp/dhis/client/sdk/android/api/persistence/flow)
 
 The sdk-dbflow(in core-android) uses XXXFlow.class models and the sdk uses XXX.class, the application entities are abstracted from the db POJOS, the sdk uses XXXStoreImpl to transform it, for example event to stored eventflow.
 
@@ -403,16 +416,15 @@ getEventsBetweenDate
 getOrganisationUnitLevels()
 
 Create Events queries in:
-Create queries in EventApiClientImpl/EventApiClient(Interface)
-Create or modify pull in EventControllerImpl.
-
+To create queries in [EventApiClientImpl](https://github.com/dhis2/dhis2-android-sdk/blob/77ae2e8fe47ef6fe71274a039239062124255a61/core-android/src/main/java/org/hisp/dhis/client/sdk/android/event/EventApiClientImpl.java)/EventApiClient(Interface)
+Tp create or modify pull in [EventControllerImpl](https://github.com/dhis2/dhis2-android-sdk/blob/77ae2e8fe47ef6fe71274a039239062124255a61/core/src/main/java/org/hisp/dhis/client/sdk/core/event/EventControllerImpl.java).
 
 ## Fix activities:
 
 - EyeSeeTeaApplication -> [EventCaptureApp](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/EventCaptureApp.java) in EventCapture App
-The sdk needs a Inject class that need be initializate here with Inject.init method, and it needs dagger.
+The sdk needs a Inject class that need be initialise here with Inject.init method, and it needs dagger.
 
-We need build a DraggerAppComponent from the dagger library for that. (It should compile with the proyect not have compilation errors).
+We need build a DraggerAppComponent from the dagger library for that. (It should compile with the project not have compilation errors).
 
 
 - LoginActivity -> [HomeActivity](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/views/HomeActivity.java) in EventCapture App
@@ -424,8 +436,7 @@ We can overwrite the method navigateToHome or OnSuccess.
 
 
 - ProgressActivity -> Progressactivity not exists in the sdk or in EventCapture App
-The EventCapture App use [showProgressBar()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/views/SelectorFragment.java#L206) method. 
-It is in SelectorPresenterImpl SelectorFragment. This fragment use a SwipeRefreshLayout to show the progress wheel.
+The EventCapture App use [showProgressBar()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/views/SelectorFragment.java#L206) method. This fragment use a SwipeRefreshLayout to show the progress wheel.
 
 
 Note: The dhis2Api class is only used by the sdk with the method "getDashboards", for example the events queries are in the events package(EventControllerImpl to call requests to the server and XXXStoreImpl to use local db).
