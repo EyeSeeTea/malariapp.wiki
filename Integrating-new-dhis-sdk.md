@@ -1,9 +1,10 @@
-## SDK important changes.
+## [SDK](https://github.com/dhis2/dhis2-android-sdk/tree/develop) important changes.
 
-The sdk use dagger2.
-The sdk use JXjava.
+The sdk use [dagger2](https://google.github.io/dagger/).
+The sdk use [JXjava](https://github.com/ReactiveX/RxJava).
 The sdk is now more abstract and modular.
-The db is 
+The db models are sepparated than the sdk models.
+
 His modules are:
 core
 core-android -> contains the dbflow models, and android core
@@ -292,7 +293,7 @@ ProgramAttributeValue
 
 DataValue is now called TrackedEntityDataValue
 
-Note: The sdk is using a new table called ModelLinkFlow to create relations between entities. And they use it to pull the relations between organisationUnits and Programs.
+Note: The sdk is using a new table called ModelLinkFlow to create relations between entities.
 
 
 - Re-Create missing queries:
@@ -334,23 +335,48 @@ We need:
 -  Its needed pull all the necessary from the server. 
 The EventCapture App is downloading only:
 "OrganisationUnitFlow" "ModelLinkFlow" "ProgramFlow" "ProgramStageFlow" "ProgramStageSectionFlow" "ProgramStageDataElementFlow" "DataElementFlow"  "OptionFlow" "OptionSetFlow"
+
 We need include all the missing Pojos and download: 
-Attribute, 
+
+Attribute
+
 Dataelement is pulled as DataelementFlow
+
 DataElementAttributeValue
+
 DataValue is not pulled and is TrackedEntityDataValue
+
 Event is not pullerd and is EventFlow
+
 Option is pulled as OptionFlow
+
 OptionAttributeValue
+
 OptionSet is pulled as OptionSetFlow
+
 OrganisationUnit is pulled as OrganisationUnitFlow
+
 OrganisationUnitAttributeValue
+
 OrganisationUnitDataSet
+
 OrganisationUnitGroup
+
 OrganisationUnitLevel
+
 OrganisationUnitProgamRelationship
+
 Program is pulled as  ProgramFlow
 
+ProgramAttributeValue 
+
+ProgramStage is pulled as ProgramStageFlow
+
+ProgramStageDataElement  is pulled as ProgramStageDataElementFlow
+
+ProgramStageSection  is pulled as  ProgramStageSectionFlow
+
+UserAccount 
 
 
 
