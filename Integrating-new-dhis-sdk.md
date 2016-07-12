@@ -1,16 +1,25 @@
 ## [SDK](https://github.com/dhis2/dhis2-android-sdk/tree/develop) important changes.
 
 The sdk use [dagger2](https://google.github.io/dagger/).
+
 The sdk use [JXjava](https://github.com/ReactiveX/RxJava).
+
 The sdk is now more abstract and modular.
+
 The db models are sepparated than the sdk models.
 
-His modules are:
+The sdk new modules are these:
+
 core
+
 core-android -> contains the dbflow models, and android core
+
 core-rules
+
 models -> contains the sdk models
+
 ui
+
 ui-bindings -> contains the final android ui components
 
 We need import core-rules and ui-bindings(and ui-binbdings imports ui and core-android, core-android imports core, and core-rules imports models).
@@ -242,19 +251,22 @@ CREATE TABLE `CategoryComboFlow`(`id` INTEGER PRIMARY KEY AUTOINCREMENT,`uId` TE
 COMMIT;
 </details>
 
-The FlowManager is initialized in:  
-
-core-android/src/main/java/org/hisp/dhis/client/sdk/android/api/persistence/PersistenceModuleImpl
-
 - Fix queries
 
 The com.raizlabs.android.dbflow.sql.language.ColumnAlias not exist and is used in so many queries.
 
-The sdk-dbflow(in core-android) uses XXXFlow.class models and the sdk uses XXX.class, the application entities are abstracted from the db POJOS, the sdk uses XXXStoreImpl to transform it, for example event to stored eventflow. 
+And its need modify all the sdk imports and models in our queries. 
 
 - Use one dbflow instance to work with sdk database and our database:
 
+The FlowManager is initialized in:  
+
+core-android/src/main/java/org/hisp/dhis/client/sdk/android/api/persistence/PersistenceModuleImpl
+
+Look how create two modules with one dbflow here:
+
 https://github.com/Raizlabs/DBFlow/issues/266
+
 https://github.com/Raizlabs/DBFlow/blob/master/usage2/MultipleModules.md
 
 
@@ -271,6 +283,20 @@ Example:
 Event Object is in org.hisp.dhis.client.sdk.models.event.Event;
 
 DB EventFlow object is in org.hisp.dhis.client.sdk.android.api.persistence.flow;
+
+The sdk-dbflow(in core-android) uses XXXFlow.class models and the sdk uses XXX.class, the application entities are abstracted from the db POJOS, the sdk uses XXXStoreImpl to transform it, for example event to stored eventflow.
+
+To create new sdk model we need create the follow structure:
+
+XXXApiClientImpl contains the server querys
+
+XXXApiClientRetrofit(Interfaz)
+
+XXXInteractor(interfaz)
+
+XXXInteractorImpl contains the observable calls
+
+XXXStoreImpl contains the dbflow queries and the dbflow mapper.
 
 - Create and pull the follow entities:
 
