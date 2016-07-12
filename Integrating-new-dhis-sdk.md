@@ -338,37 +338,37 @@ The EventCapture App is downloading only:
 
 We need include all the missing Pojos and download: 
 
-Attribute
+Attribute not exists
 
 Dataelement is pulled as DataelementFlow
 
-DataElementAttributeValue
+DataElementAttributeValue not exists
 
 DataValue is not pulled and is TrackedEntityDataValue
 
-Event is not pullerd and is EventFlow
+Event is not pulled and is EventFlow
 
 Option is pulled as OptionFlow
 
-OptionAttributeValue
+OptionAttributeValue not exists
 
 OptionSet is pulled as OptionSetFlow
 
 OrganisationUnit is pulled as OrganisationUnitFlow
 
-OrganisationUnitAttributeValue
+OrganisationUnitAttributeValue not exists
 
-OrganisationUnitDataSet
+OrganisationUnitDataSet not exists
 
-OrganisationUnitGroup
+OrganisationUnitGroup not exists
 
-OrganisationUnitLevel
+OrganisationUnitLevel not exists
 
 OrganisationUnitProgamRelationship
 
 Program is pulled as  ProgramFlow
 
-ProgramAttributeValue 
+ProgramAttributeValue  not exists
 
 ProgramStage is pulled as ProgramStageFlow
 
@@ -376,13 +376,9 @@ ProgramStageDataElement  is pulled as ProgramStageDataElementFlow
 
 ProgramStageSection  is pulled as  ProgramStageSectionFlow
 
-UserAccount 
-
-
-
+UserAccount  is pulled as  UserAccountFlow
 
 We need copy the [SyncWrapper](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java) class from Eventcapture App. This class is used to pull the programs and the organisationunits. Special attention to the methods syncMetaData() and syncData()
-
 
 -  Its needed convert from DB to sdk model to our DB.
 
