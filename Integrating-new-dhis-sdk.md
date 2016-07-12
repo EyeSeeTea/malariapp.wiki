@@ -4,6 +4,62 @@ The sdk use [dagger2](https://google.github.io/dagger/).
 
 The sdk use [JXjava](https://github.com/ReactiveX/RxJava).
 
+The sdk wiki code not work at this momment, example of login and organisationUnits pull by code:
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        D2.init(this);
+        Configuration configuration = new Configuration("SERVER");
+        ConfigurationPreferencesImpl pref= new ConfigurationPreferencesImpl(this);
+        pref.save(configuration);
+        D2.configuration();
+        D2.configure(configuration);
+        new TestAsync().execute();
+        context=this;
+    }
+    
+    class TestAsync extends AsyncTask<Void, Integer, String>
+    {
+        protected void onPreExecute (){
+        }
+
+        protected String doInBackground(Void...arg0) {
+                Observable<UserAccount> observable = D2.me().signIn("USER", "PASSWORD");
+                observable.subscribe(new Action1<UserAccount>() {
+                    @Override
+                    public void call(UserAccount userAccount) {
+                        Log.d("TAG", "userAccount+" + userAccount.toString());
+                        userAccount.getOrganisationUnits();
+                        Log.d("TAG", "programs+" + userAccount.getPrograms().toString());
+                        Log.d("TAG", "orgunits" + userAccount.getOrganisationUnits().toString());
+                    }
+                }, new Action1<Throwable>() {
+                    @Override
+                    public void call(Throwable throwable) {
+                        // do something
+                        Log.d("TAG", "Error");
+                        Log.d("TAG", throwable.toString());
+                        throwable.printStackTrace();
+                    }
+                });
+            Set<ProgramType> programType = null;
+            List<Program> pr= (List<Program>) D2.me().programs().pull(SyncStrategy.DEFAULT, ProgramFields.ALL,programType);
+            Log.d("TAG",
+                    D2.programs().toString());
+            Log.d("TAG", D2.me().organisationUnits().toString());
+
+            return "You are at PostExecute";
+        }
+
+        protected void onPostExecute(String result) {
+            Intent intent2 = new Intent(context, LoginActivity.class);
+            startActivity(intent2);
+        }
+    }
+</details>
+
+
 The sdk is now more abstract and modular.
 
 The db models are sepparated than the sdk models.
@@ -136,8 +192,26 @@ We need add:
 
 To use dagger like in the sdk. It's necesary by the userComponent().
 
-I need create some clases to compile the android-tracker
 ## ToDo
+
+Fix queries
+
+Use one dbflow instance to work with sdk database and our database.
+
+Create and pull some entities.
+
+Create missing queries: getMinimizedEvents getEventsFromDate getEventsBetweenDate getOrganisationUnitLevels().
+
+Fix activities.
+
+Its needed pull all the necessary from the server.
+
+
+Its needed convert from DB to sdk model to our DB.
+
+Its needed change the push methods to use the new push. 
+
+Its needed change the convertToSdkVisitor in some steps.
 
 ## Database.
 
@@ -404,16 +478,23 @@ ProgramStageSection  is pulled as  ProgramStageSectionFlow
 
 UserAccount  is pulled as  UserAccountFlow
 
-We need copy the [SyncWrapper](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java) class from Eventcapture App. This class is used to pull the programs and the organisationunits. Special attention to the methods syncMetaData() and syncData()
+We need copy the [SyncWrapper](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java) class from Eventcapture App. 
+
+This class is used to pull the programs and the organisationunits. Special attention to the methods syncMetaData() and syncData()
 
 -  Its needed convert from DB to sdk model to our DB.
 
 ## Push:
+
 - Its needed change the convertToSdkVisitor in some steps.
+
 For example: The events not have LocalEventId, and not have setFromServer, the date format is datatime.
+
 To create a event we need take a look at:
+
 [createEvent](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L304) in SelectorPresenterImpl in the eventcapture  App.
 
 - Its needed change the push methods to use the new push.
+
 We can look a example of the event push in [syncData()](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java#L142) called by [sync()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L207) in the eventCapture
 
