@@ -1,8 +1,27 @@
+## SDK important changes.
+
+The sdk use dagger2.
+The sdk use JXjava.
+The sdk is now more abstract and modular.
+The db is 
+His modules are:
+core
+core-android -> contains the dbflow models, and android core
+core-rules
+models -> contains the sdk models
+ui
+ui-bindings -> contains the final android ui components
+
+We need import core-rules and ui-bindings(and ui-binbdings imports ui and core-android, core-android imports core, and core-rules imports models).
+
+
 ## Config gradle and sdk.
 
 Clone git dhis sdk repository on workspace root folder(../malariapp).
 
 git clone https://github.com/dhis2/dhis2-android-sdk.git
+
+Move the branch to development
 
 Remove DBflow folders and SDk from malariapp
 
@@ -98,7 +117,17 @@ and add:
 
     compile project(":ui-bindings")
 
-## ToDO
+We need add: 
+
+    // Dagger dependencies
+    provided "com.google.dagger:dagger-compiler:${rootProject.ext.libraries.dagger}"
+    apt "com.google.dagger:dagger-compiler:${rootProject.ext.libraries.dagger}"
+    compile "com.google.dagger:dagger:${rootProject.ext.libraries.dagger}"
+
+To use dagger like in the sdk. It's necesary by the userComponent().
+
+I need create some clases to compile the android-tracker
+## ToDo
 
 ## Database.
 
@@ -220,7 +249,9 @@ core-android/src/main/java/org/hisp/dhis/client/sdk/android/api/persistence/Pers
 
 The com.raizlabs.android.dbflow.sql.language.ColumnAlias not exist and is used in so many queries.
 
-- Use only one DBFLOW library to two databases:
+The sdk-dbflow(in core-android) uses XXXFlow.class models and the sdk uses XXX.class, the application entities are abstracted from the db POJOS, the sdk uses XXXStoreImpl to transform it, for example event to stored eventflow. 
+
+- Use one dbflow instance to work with sdk database and our database:
 
 https://github.com/Raizlabs/DBFlow/issues/266
 https://github.com/Raizlabs/DBFlow/blob/master/usage2/MultipleModules.md
@@ -274,8 +305,67 @@ Create Events queries in:
 Create queries in EventApiClientImpl/EventApiClient(Interface)
 Create or modify pull in EventControllerImpl.
 
-Note: The dhis2Api class is only used by the sdk with the method "getDashboards".
+
+## Fix activities:
+
+- EyeSeeTeaApplication -> [EventCaptureApp](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/EventCaptureApp.java) in EventCapture App
+The sdk needs a Inject class that need be initializate here with Inject.init method, and it needs dagger.
+
+We need build a DraggerAppComponent from the dagger library for that. (It should compile with the proyect not have compilation errors).
+
+
+- LoginActivity -> [HomeActivity](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/views/HomeActivity.java) in EventCapture App
+
+LoginActivity should extends from [DefaultLoginActivity](https://github.com/dhis2/dhis2-android-sdk/blob/master/ui-bindings/src/main/java/org/hisp/dhis/client/sdk/ui/bindings/views/DefaultLoginActivity.java).
+
+The sdk uses a LoginPresenter that calls [validateCredentials](https://github.com/dhis2/dhis2-android-sdk/blob/master/ui-bindings/src/main/java/org/hisp/dhis/client/sdk/ui/bindings/presenters/LoginPresenterImpl.java#L84), that calls onSuccess().
+We can overwrite the method navigateToHome or OnSuccess.
+
+
+- ProgressActivity -> Progressactivity not exists in the sdk or in EventCapture App
+The EventCapture App use [showProgressBar()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/views/SelectorFragment.java#L206) method. 
+It is in SelectorPresenterImpl SelectorFragment. This fragment use a SwipeRefreshLayout to show the progress wheel.
+
+
+Note: The dhis2Api class is only used by the sdk with the method "getDashboards", for example the events queries are in the events package(EventControllerImpl to call requests to the server and XXXStoreImpl to use local db).
+
+## Pull:
+We need:
+-  Its needed pull all the necessary from the server. 
+The EventCapture App is downloading only:
+"OrganisationUnitFlow" "ModelLinkFlow" "ProgramFlow" "ProgramStageFlow" "ProgramStageSectionFlow" "ProgramStageDataElementFlow" "DataElementFlow"  "OptionFlow" "OptionSetFlow"
+We need include all the missing Pojos and download: 
+Attribute, 
+Dataelement is pulled as DataelementFlow
+DataElementAttributeValue
+DataValue is not pulled and is TrackedEntityDataValue
+Event is not pullerd and is EventFlow
+Option is pulled as OptionFlow
+OptionAttributeValue
+OptionSet is pulled as OptionSetFlow
+OrganisationUnit is pulled as OrganisationUnitFlow
+OrganisationUnitAttributeValue
+OrganisationUnitDataSet
+OrganisationUnitGroup
+OrganisationUnitLevel
+OrganisationUnitProgamRelationship
+Program is pulled as  ProgramFlow
 
 
 
+
+
+We need copy the [SyncWrapper](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java) class from Eventcapture App. This class is used to pull the programs and the organisationunits. Special attention to the methods syncMetaData() and syncData()
+
+
+-  Its needed convert from DB to sdk model to our DB.
+
+## Push:
+- Its needed change the convertToSdkVisitor in some steps.
+For example: The events not have LocalEventId, and not have setFromServer, the date format is datatime.
+To create a event we need take a look at:
+[createEvent](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L304) in SelectorPresenterImpl in the eventcapture  App.
+
+- Its needed change the push methods to use the new push.
+We can look a example of the event push in [syncData()](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java#L142) called by [sync()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L207) in the eventCapture
 
