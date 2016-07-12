@@ -196,24 +196,23 @@ To use dagger like in the sdk. It's necesary by the userComponent().
 
 ## ToDo
 
-Fix queries
+- Fix queries
 
-Use one dbflow instance to work with sdk database and our database.
+- Use one dbflow instance to work with sdk database and our database.
 
-Create and pull some entities.
+- Create and pull some entities.
 
-Create missing queries: getMinimizedEvents getEventsFromDate getEventsBetweenDate getOrganisationUnitLevels().
+- Create missing queries: getMinimizedEvents getEventsFromDate getEventsBetweenDate getOrganisationUnitLevels().
 
-Fix activities.
+- Fix activities.
 
-Its needed pull all the necessary from the server.
+- Its needed pull all the necessary from the server.
 
+- Its needed convert from DB to sdk model to our DB.
 
-Its needed convert from DB to sdk model to our DB.
+- Its needed change the push methods to use the new push. 
 
-Its needed change the push methods to use the new push. 
-
-Its needed change the convertToSdkVisitor in some steps.
+- Its needed change the convertToSdkVisitor in some steps.
 
 ------------
 
@@ -332,7 +331,7 @@ COMMIT;
 
 ------------
 
-- Fix queries
+- Its need fix queries
 
 The com.raizlabs.android.dbflow.sql.language.ColumnAlias not exist and is used in so many queries.
 
@@ -340,7 +339,7 @@ And its needed modify all the sdk imports and models in our queries.
 
 ------------
 
-- Use one dbflow instance to work with sdk database and our database:
+- its need use one dbflow instance to work with sdk database and our database:
 
 The FlowManager is initialized in:  
 
@@ -354,6 +353,8 @@ https://github.com/Raizlabs/DBFlow/blob/master/usage2/MultipleModules.md
 
 
 ------------
+
+
 Difference between dbflow models and sdk models:
 
 The dhis models are in: 
@@ -385,6 +386,9 @@ XXXInteractorImpl contains the observable calls
 
 XXXStoreImpl contains the dbflow queries and the dbflow mapper.
 
+
+----------------
+
 - Create and pull the follow entities:
 
 Attribute
@@ -403,13 +407,13 @@ OrganisationUnitLevel
 
 ProgramAttributeValue
 
-
 DataValue is now called TrackedEntityDataValue
 
 Note: The sdk is using a new table called ModelLinkFlow to create relations between entities.
 
+-----
 
-- Re-Create missing queries:
+- Create missing queries:
 getMinimizedEvents 
 getEventsFromDate 
 getEventsBetweenDate
@@ -421,11 +425,14 @@ Tp create or modify pull in [EventControllerImpl](https://github.com/dhis2/dhis2
 
 ## Fix activities:
 
+-----
+
 - EyeSeeTeaApplication -> [EventCaptureApp](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/EventCaptureApp.java) in EventCapture App
 The sdk needs a Inject class that need be initialise here with Inject.init method, and it needs dagger.
 
 We need build a DraggerAppComponent from the dagger library for that. (It should compile with the project not have compilation errors).
 
+-------
 
 - LoginActivity -> [HomeActivity](https://github.com/dhis2/dhis2-android-eventcapture/blob/master/app/src/main/java/org/hisp/dhis/android/eventcapture/views/HomeActivity.java) in EventCapture App
 
@@ -434,20 +441,29 @@ LoginActivity should extends from [DefaultLoginActivity](https://github.com/dhis
 The sdk uses a LoginPresenter that calls [validateCredentials](https://github.com/dhis2/dhis2-android-sdk/blob/master/ui-bindings/src/main/java/org/hisp/dhis/client/sdk/ui/bindings/presenters/LoginPresenterImpl.java#L84), that calls onSuccess().
 We can overwrite the method navigateToHome or OnSuccess.
 
+-----
 
 - ProgressActivity -> Progressactivity not exists in the sdk or in EventCapture App
+
 The EventCapture App use [showProgressBar()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/views/SelectorFragment.java#L206) method. This fragment use a SwipeRefreshLayout to show the progress wheel.
 
 
 Note: The dhis2Api class is only used by the sdk with the method "getDashboards", for example the events queries are in the events package(EventControllerImpl to call requests to the server and XXXStoreImpl to use local db).
 
 ## Pull:
-We need:
--  Its needed pull all the necessary from the server. 
+
+
+--------
+
+-  Its need pull all the necessary from the server. 
+
 The EventCapture App is downloading only:
+
 "OrganisationUnitFlow" "ModelLinkFlow" "ProgramFlow" "ProgramStageFlow" "ProgramStageSectionFlow" "ProgramStageDataElementFlow" "DataElementFlow"  "OptionFlow" "OptionSetFlow"
 
-We need include all the missing Pojos and download: 
+--------
+
+- Its need include all the missing Pojos and download: 
 
 Attribute not exists
 
@@ -493,11 +509,15 @@ We need copy the [SyncWrapper](https://github.com/dhis2/dhis2-android-eventcaptu
 
 This class is used to pull the programs and the organisationunits. Special attention to the methods syncMetaData() and syncData()
 
--  Its needed convert from DB to sdk model to our DB.
+--------
+
+-  Its need convert from DB to sdk model to our DB.
+
+--------
 
 ## Push:
 
-- Its needed change the convertToSdkVisitor in some steps.
+- Its need change the convertToSdkVisitor in some steps.
 
 For example: The events not have LocalEventId, and not have setFromServer, the date format is datatime.
 
@@ -505,7 +525,7 @@ To create a event we need take a look at:
 
 [createEvent](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L304) in SelectorPresenterImpl in the eventcapture  App.
 
-- Its needed change the push methods to use the new push.
+- Its need change the push methods to use the new push.
 
 We can look a example of the event push in [syncData()](https://github.com/dhis2/dhis2-android-eventcapture/blob/0d5fe9c4f90e85e5f2d4996dcaf15a1df8caa8c2/app/src/main/java/org/hisp/dhis/android/eventcapture/model/SyncWrapper.java#L142) called by [sync()](https://github.com/dhis2/dhis2-android-eventcapture/blob/efaa7df2a42ee98db8bed86e18d408e42f14161d/app/src/main/java/org/hisp/dhis/android/eventcapture/presenters/SelectorPresenterImpl.java#L207) in the eventCapture
 
