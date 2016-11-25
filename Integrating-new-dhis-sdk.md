@@ -1,3 +1,9 @@
+## Environment
+To work in the integration of the new SDK is necessary move your branch to:
+
+malariapp: [feature-new_sdk](https://github.com/EyeSeeTea/malariapp/tree/feature-new_sdk)
+sdk: [2.25-EyeSeeTea_temp_changes](https://github.com/EyeSeeTea/dhis2-android-sdk/tree/2.25-EyeSeeTea_temp_changes)
+
 ## [SDK](https://github.com/dhis2/dhis2-android-sdk/tree/develop) important changes.
 
 The sdk use [dagger2](https://google.github.io/dagger/).
